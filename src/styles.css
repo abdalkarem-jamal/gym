@@ -1,0 +1,185 @@
+:root{
+	/* Core */
+	--bg: #0f1724; /* deep navy */
+	--surface: #ffffff;
+	--card: #ffffff;
+	--text: #0b1726;
+	--muted: #55606a;
+
+	/* Primary palette */
+	--accent: #1E63FF; /* primary blue */
+	--accent-600: #154bd6;
+	--accent-100: #eaf3ff;
+
+	/* Extended palette */
+	--primary: #0f1724; /* brand dark */
+	--primary-600: #091021;
+	--secondary: #7c3aed; /* purple accent */
+	--secondary-600: #5b21b6;
+	--info: #06b6d4;
+	--success: #16A34A;
+	--warning: #f59e0b;
+	--danger: #D64545;
+
+	/* Neutrals */
+	--neutral-50: #fbfdff;
+	--neutral-100: #f6f7f9;
+	--neutral-200: #eef2f6;
+	--glass: rgba(255,255,255,0.06);
+
+	/* Rhythm & scale */
+	--radius: 12px;
+	--radius-sm: 8px;
+	--gap: 18px;
+	--max-width: 1100px;
+}
+
+.reboot{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#f7fbff 0%, #f1f6fb 60%); color:var(--text); font-size:16px; line-height:1.6}
+.container{max-width:var(--max-width);margin:28px auto;padding:0 18px}
+.header{background:transparent}
+.site-header{backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(255,255,255,0.85), rgba(250,252,255,0.7));border-radius:14px;padding:10px 12px;box-shadow:0 8px 30px rgba(11,23,38,0.08);border:1px solid rgba(11,23,38,0.04)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--primary)}
+.brand .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--secondary));box-shadow:0 6px 20px rgba(30,99,255,0.14)}
+.header a{margin-left:12px;text-decoration:none;color:var(--text);font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;margin-top:18px}
+.card{background:var(--surface);padding:18px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(11,23,38,0.06);border:1px solid rgba(15,23,42,0.04)}
+.thumb{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.plan-day{background:var(--surface);padding:12px;border-radius:8px;margin-bottom:12px}
+
+/* Accessible focus styles */
+*:focus{outline: none}
+*:focus-visible{outline:3px solid rgba(30,99,255,0.18);outline-offset:3px;border-radius:6px}
+
+/* Skip link */
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;padding:8px 12px;background:var(--accent);color:#fff;border-radius:6px;z-index:9999}
+
+label{display:block;font-size:0.95rem;color:var(--muted);margin-bottom:10px}
+input,select,textarea{padding:12px 14px;border:1px solid rgba(11,23,38,0.06);border-radius:var(--radius-sm);font-size:1rem;width:100%;box-sizing:border-box;background:#fff}
+.form-row{display:flex;gap:12px}
+.form-row > div{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:700;transition:transform .14s ease,box-shadow .14s ease,background .12s ease}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-600));color:#fff;box-shadow:0 14px 40px rgba(30,99,255,0.12)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 60px rgba(30,99,255,0.16)}
+.btn-ghost{background:transparent;border:1px solid rgba(11,23,38,0.06);color:var(--primary)}
+.btn-ghost:hover{background:rgba(11,23,38,0.02);transform:translateY(-2px)}
+button:active{transform:translateY(1px);box-shadow:0 6px 18px rgba(15,23,42,0.06)}
+button.secondary{background:transparent;color:var(--accent);border:1px solid rgba(30,99,255,0.08)}
+button.secondary:hover{background:rgba(30,99,255,0.04)}
+button[aria-disabled="true"],button:disabled{opacity:0.55;cursor:not-allowed}
+
+.card h4, .card h3{margin-top:0;margin-bottom:8px}
+
+/* Badges */
+.badge{display:inline-block;padding:6px 10px;border-radius:999px;font-size:0.8rem;font-weight:700}
+.badge.local{background:var(--accent-100);color:var(--accent)}
+.badge.remote{background:#eef8f1;color:var(--success)}
+
+/* Card variants */
+.card.primary{background:linear-gradient(180deg,var(--surface) 0%, var(--surface-soft) 100%);border-left:4px solid var(--accent)}
+.card.accent{background:linear-gradient(180deg,var(--accent-100) 0%, #f0f6ff 100%);border-left:4px solid var(--secondary)}
+.card.soft{background:var(--neutral-100);border-left:4px solid rgba(11,23,38,0.04)}
+
+/* Elevation utilities */
+.elev-0{box-shadow:none}
+.elev-1{box-shadow:0 6px 18px rgba(11,23,38,0.06)}
+.elev-2{box-shadow:0 14px 30px rgba(11,23,38,0.08)}
+.elev-3{box-shadow:0 24px 60px rgba(11,23,38,0.12)}
+
+/* Background utilities */
+.bg-primary{background:var(--primary);color:#fff}
+.bg-secondary{background:linear-gradient(90deg,var(--secondary),var(--secondary-600));color:#fff}
+.bg-soft{background:var(--neutral-100)}
+.bg-surface{background:var(--surface)}
+
+/* Text utilities */
+.text-accent{color:var(--accent)}
+.text-secondary{color:var(--secondary)}
+.text-muted{color:var(--muted)}
+
+/* Page section + hero */
+.page-section{margin:18px 0;padding:18px;background:var(--surface);border-radius:12px;box-shadow:0 10px 30px rgba(11,23,38,0.06);border:1px solid rgba(15,23,42,0.03)}
+.page-hero{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid rgba(11,23,38,0.04)}
+.page-hero h1,.page-hero h2{margin:0}
+.page-actions{display:flex;gap:8px;align-items:center}
+
+/* Skeleton loader */
+.skeleton{background:linear-gradient(90deg,#f3f4f6,#e9eef8,#f3f4f6);background-size:200% 100%;animation:shimmer 1.2s linear infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Icons */
+.icon{width:18px;height:18px;display:inline-block;vertical-align:middle}
+
+/* Responsive tweaks */
+@media (max-width:900px){.cards{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media (max-width:640px){.container{padding:0 12px}.thumb{height:120px}}
+
+/* Profile specific layout + enhanced button styles */
+.profile-card{padding:18px;border-radius:14px;background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);box-shadow:0 18px 40px rgba(11,23,38,0.06);border:1px solid rgba(15,23,42,0.04)}
+.profile-main{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+.profile-meta{display:flex;gap:16px;align-items:center}
+.avatar{width:88px;height:88px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--secondary));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 30px rgba(30,99,255,0.12)}
+.profile-details{flex:1;display:flex;flex-direction:column;gap:8px;padding-left:8px}
+.detail-row{display:flex;gap:12px;align-items:center}
+.profile-actions{display:flex;gap:10px;margin-top:10px}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.form-input{padding:10px 12px;border-radius:10px;border:1px solid rgba(11,23,38,0.06);font-size:1rem}
+
+/* Refined button styles (modern, subtle elevation) */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700;transition:transform .12s ease,box-shadow .12s ease,opacity .12s ease}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-600));color:#fff;box-shadow:0 10px 30px rgba(30,99,255,0.12)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(30,99,255,0.16)}
+.btn-ghost{background:transparent;border:1px solid rgba(11,23,38,0.06);color:var(--primary);padding:8px 12px}
+.btn-ghost:hover{background:rgba(11,23,38,0.02);transform:translateY(-2px)}
+
+@media (max-width:900px){.profile-main{flex-direction:column}.form-grid{grid-template-columns:1fr}}
+
+
+/* Card hover lift */
+.card{transition:transform .18s ease, box-shadow .18s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,23,38,0.10)}
+
+/* Exercise image & type badge */
+.exercise-thumb-wrap{position:relative}
+.exercise-thumb{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.exercise-thumb{display:block;min-height:120px;background:linear-gradient(180deg,#eef4ff,#f8fbff)}
+.type-badge{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.6);color:#fff;font-weight:700;font-size:0.85rem}
+
+/* Make anchor links used as buttons show hover */
+.header nav a{display:inline-block;padding:8px 10px;border-radius:8px;transition:background .12s ease, transform .12s ease, color .12s ease}
+.header nav a:hover{background:rgba(30,99,255,0.06);color:var(--accent-600);transform:translateY(-2px)}
+
+/* Generic clickable link/button styles */
+a.btn, a.button, .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+a.btn:hover, a.button:hover, .btn:hover{background:var(--accent-600);transform:translateY(-3px);box-shadow:0 12px 30px rgba(30,99,255,0.12)}
+
+/* Ensure submit inputs show similar hover when not a button element */
+input[type="submit"], input[type="button"]{cursor:pointer;transition:transform .12s ease, box-shadow .12s ease;}
+input[type="submit"]:hover, input[type="button"]:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(30,99,255,0.08)}
+
+/* CTA Link styles */
+.link-cta{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent-600) 100%);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 30px rgba(30,99,255,0.12);transition:transform .14s ease,box-shadow .14s ease,opacity .12s ease}
+.link-cta .arrow{width:10px;height:10px;display:inline-block;transform:rotate(45deg);border-right:2px solid rgba(255,255,255,0.95);border-top:2px solid rgba(255,255,255,0.95);margin-left:2px;transition:transform .14s ease}
+.link-cta:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(30,99,255,0.16);opacity:0.98}
+.link-cta:hover .arrow{transform:translateX(4px) rotate(45deg)}
+
+/* Ghost variant */
+.link-ghost{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:transparent;color:var(--accent);text-decoration:none;border:1px solid rgba(30,99,255,0.08);transition:background .12s ease,transform .12s ease}
+.link-ghost:hover{background:rgba(30,99,255,0.04);transform:translateY(-2px)}
+
+/* Global anchor baseline: remove underline, add gentle hover + accessible focus */
+a{color:var(--accent);text-decoration:none;transition:color .12s ease,transform .12s ease,opacity .12s ease}
+a:hover{color:var(--accent-600);text-decoration:none;transform:translateY(-2px);opacity:0.98}
+a:active{transform:translateY(0)}
+a:focus{outline:none}
+a:focus-visible{outline:3px solid rgba(30,99,255,0.18);outline-offset:3px;border-radius:6px}
+
+/* Inline links used inside text should be less heavy */
+p a, li a{font-weight:600}
+
+/* Responsive tweaks */
+@media (max-width:640px){.container{padding:0 12px}.thumb{height:120px}}
